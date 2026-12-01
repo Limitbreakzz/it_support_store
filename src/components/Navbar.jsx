@@ -60,7 +60,7 @@ export default function Navbar({ isOpen, onOpenQr }) {
           </span>
           <motion.button
             type="button"
-            className="btn btn-primary btn-sm"
+            className="btn btn-primary btn-sm nav-qr-btn"
             onClick={onOpenQr}
             whileHover={{ y: -1.5, scale: 1.02 }}
             whileTap={{ scale: 0.96 }}
@@ -85,13 +85,6 @@ export default function Navbar({ isOpen, onOpenQr }) {
           </motion.button>
         </div>
       </div>
-
-      {/* Compact mobile/tablet quick-jump navigation */}
-      <nav className="mobile-quick-nav" aria-label="เมนูลัด">
-        <a href="#services">ราคาบริการ</a>
-        <a href="#feedback">แบบประเมิน (QR)</a>
-        <a href="#contact">เวลาทำการ &amp; ติดต่อ</a>
-      </nav>
 
       {/* Scroll-linked progress bar */}
       <motion.div

@@ -1634,32 +1634,56 @@ button {
   color: var(--slate-600);
 }
 
-/* ---------------- Mobile Quick Nav ---------------- */
-.mobile-quick-nav {
+/* ---------------- Mobile Bottom Tab Bar ---------------- */
+.mobile-bottom-nav {
   display: none;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 45;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(14px);
   border-top: 1px solid var(--slate-200);
-  background: rgba(248, 250, 253, 0.96);
-  padding: 8px 16px;
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+  box-shadow: 0 -6px 24px rgba(17, 24, 39, 0.08);
+}
+
+.bottom-nav-item {
+  flex: 1;
+  min-height: 50px;
+  border: 0;
+  background: transparent;
+  color: var(--slate-600);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   justify-content: center;
-  gap: 10px;
-  overflow-x: auto;
-}
-
-.mobile-quick-nav a {
+  gap: 3px;
+  border-radius: 12px;
   font-family: var(--font-display);
-  font-size: 0.84rem;
+  font-size: 0.72rem;
   font-weight: 600;
-  color: var(--blue-800);
-  background: var(--white);
-  border: 1px solid var(--blue-100);
-  padding: 5px 14px;
-  border-radius: var(--radius-full);
-  white-space: nowrap;
+  transition: color 0.15s ease, background-color 0.15s ease;
 }
 
-.mobile-quick-nav a:hover {
-  background: var(--blue-50);
-  border-color: var(--blue-500);
+.bottom-nav-item svg {
+  width: 20px;
+  height: 20px;
+}
+
+.bottom-nav-item:active {
+  background: var(--slate-100);
+  color: var(--ink-950);
+}
+
+.bottom-nav-qr {
+  color: var(--coral-600);
+  background: var(--coral-50);
+}
+
+.bottom-nav-qr:active {
+  background: var(--coral-100);
 }
 
 /* ---------------- Modals ---------------- */
@@ -1816,28 +1840,21 @@ button {
 /* ---------------- Responsive ---------------- */
 @media (max-width: 960px) {
   .nav-links {
+    gap: 16px;
+  }
+
+  .nav-links a {
+    font-size: 0.88rem;
+  }
+
+  .status-pill {
     display: none;
-  }
-
-  .mobile-quick-nav {
-    display: flex;
-    scrollbar-width: none;
-  }
-
-  .mobile-quick-nav::-webkit-scrollbar {
-    display: none;
-  }
-
-  .mobile-quick-nav a {
-    min-height: 36px;
-    display: inline-flex;
-    align-items: center;
   }
 
   #services,
   #feedback,
   #contact {
-    scroll-margin-top: 124px;
+    scroll-margin-top: 78px;
   }
 
   .hero-grid {
@@ -1879,16 +1896,44 @@ button {
   }
 
   .section {
-    padding: 46px 0;
+    padding: 44px 0;
   }
 
   .section-header {
     margin-bottom: 24px;
   }
 
+  /* Clean single-row top bar on phones: Logo + Open/Closed status */
   .navbar-inner {
-    min-height: 60px;
+    min-height: 56px;
     gap: 10px;
+  }
+
+  .nav-links,
+  .nav-qr-btn,
+  .hero-qr-btn {
+    display: none;
+  }
+
+  .status-pill {
+    display: inline-flex;
+    padding: 5px 10px;
+    font-size: 0.76rem;
+  }
+
+  .mobile-bottom-nav {
+    display: flex;
+    gap: 6px;
+  }
+
+  .footer {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom));
+  }
+
+  .toast {
+    bottom: calc(78px + env(safe-area-inset-bottom));
+    max-width: calc(100vw - 32px);
+    text-align: center;
   }
 
   .brand {
@@ -1905,10 +1950,6 @@ button {
 
   .brand-text strong {
     font-size: 1.05rem;
-  }
-
-  .status-pill {
-    display: none;
   }
 
   .brand-text small {
@@ -2143,6 +2184,55 @@ button {
   .highlight-card {
     flex-direction: row;
     align-items: center;
+  }
+}
+
+/* Input-method adaptation (touch vs pointer) */
+@media (hover: none) {
+  .service-card:hover,
+  .highlight-card:hover,
+  .poster-thumb:hover,
+  .qr-poster-btn:hover {
+    transform: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .btn,
+  .filter-tab,
+  .copy-btn {
+    min-height: 44px;
+  }
+}
+
+/* Print-friendly storefront price sheet & QR */
+@media print {
+  .navbar,
+  .mobile-bottom-nav,
+  .hero-cta,
+  .filter-bar,
+  .feedback-actions,
+  .copy-btn,
+  .posters-box,
+  .footer,
+  .toast {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff;
+  }
+
+  .service-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .service-card,
+  .feedback-card,
+  .info-card {
+    break-inside: avoid;
+    box-shadow: none;
   }
 }
 

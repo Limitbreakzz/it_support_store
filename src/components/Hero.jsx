@@ -96,7 +96,7 @@ export default function Hero({ onOpenQr }) {
               </motion.a>
               <motion.button
                 type="button"
-                className="btn btn-surface btn-lg"
+                className="btn btn-surface btn-lg hero-qr-btn"
                 onClick={onOpenQr}
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.97 }}

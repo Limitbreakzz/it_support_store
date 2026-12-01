@@ -10,6 +10,7 @@ import ContactSection from './components/ContactSection.jsx';
 import ServiceDetailModal from './components/ServiceDetailModal.jsx';
 import QrModal from './components/QrModal.jsx';
 import LightboxModal from './components/LightboxModal.jsx';
+import MobileBottomNav from './components/MobileBottomNav.jsx';
 
 function checkShopOpen() {
   const now = new Date();
@@ -149,6 +150,8 @@ export default function App() {
         poster={lightboxPoster}
         onClose={() => setLightboxPoster(null)}
       />
+
+      <MobileBottomNav onOpenQr={() => setQrOpen(true)} />
 
       <AnimatePresence>
         {toastMsg ? (
