@@ -138,6 +138,10 @@ a,
   font-variant-numeric: tabular-nums;
 }
 
+#top {
+  scroll-margin-top: 120px;
+}
+
 #services,
 #feedback,
 #contact {

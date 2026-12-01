@@ -17,7 +17,18 @@ export default function Navbar({ isOpen, onOpenQr }) {
       </a>
 
       <div className="container navbar-inner">
-        <a href="#top" className="brand" aria-label="IT Support หน้าแรก">
+        <a
+          href="#top"
+          className="brand"
+          aria-label="IT Support หน้าแรก"
+          onClick={(e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (window.location.hash) {
+              window.history.replaceState({}, '', window.location.pathname + window.location.search);
+            }
+          }}
+        >
           <motion.span
             className="brand-icon"
             aria-hidden="true"
